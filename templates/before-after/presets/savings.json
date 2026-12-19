@@ -1,0 +1,12 @@
+{
+  "headline": "I cancelled every subscription I forgot about",
+  "beforeLabel": "Every month",
+  "beforeValue": "$214",
+  "afterLabel": "Every month",
+  "afterValue": "$62",
+  "cta": "Follow for the checklist I used",
+  "bg": "#1b0f0f",
+  "fg": "#fff5f5",
+  "accent": "#ffd166",
+  "muted": "#3a2222"
+}

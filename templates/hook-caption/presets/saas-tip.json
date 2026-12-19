@@ -1,0 +1,11 @@
+{
+  "hook": "Your invoices are getting paid late",
+  "beat1": "Send them the day the work ends",
+  "beat2": "Add a pay-now link to every invoice",
+  "beat3": "Turn on a reminder at three days",
+  "cta": "Follow for more money tips",
+  "handle": "@ledgerly",
+  "bg": "#111827",
+  "fg": "#f9fafb",
+  "accent": "#60a5fa"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hook-caption inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hook", "beat1", "beat2", "beat3", "cta", "handle"],
+  "properties": {
+    "hook": { "type": "string", "minLength": 1, "maxLength": 48, "description": "Opening line, on screen 0.1–2.8 s. About 4 lines at most." },
+    "beat1": { "type": "string", "minLength": 1, "maxLength": 60, "description": "First point, 3.0–4.9 s." },
+    "beat2": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Second point, 5.2–7.0 s." },
+    "beat3": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Third point, 7.3–9.2 s." },
+    "cta": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Call to action, held from 9.6 s to the end." },
+    "handle": { "type": "string", "minLength": 1, "maxLength": 24, "description": "Account handle or URL under the call to action." },
+    "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Background colour." },
+    "fg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Text colour. Keep contrast with bg at 4.5:1 or more." },
+    "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Glow, numbers, handle and progress bar." }
+  }
+}

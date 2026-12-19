@@ -1,0 +1,97 @@
+{
+  "specVersion": "0.2",
+  "name": "before-after",
+  "version": "0.1.0",
+  "description": "A 10-second 9:16 transformation: the starting number, a covered wipe to the result, and a call to action.",
+  "license": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "inputs": "inputs.schema.json",
+  "tags": [
+    "vertical",
+    "results",
+    "case-study"
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "kind": "tool",
+      "version": "0.9.7",
+      "source": "https://www.npmjs.com/package/hyperframes/v/0.9.7"
+    },
+    {
+      "name": "gsap",
+      "kind": "library",
+      "version": "3.15.0",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz",
+      "path": "assets/gsap.min.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "41747694bf80e2cd33ca846755b9c2106d509a77bc80bc2dbfd1ec678e002733"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "6f8e707d4cde5cb199df6588349371f7265180774e0d3ce97316a0dfce2ad145"
+    },
+    {
+      "path": "NOTICE.md",
+      "role": "documentation",
+      "sha256": "b8c8f9dbacfa513a780d1247a697f1f598e4febf7a74644b37c16a6677371a3d"
+    },
+    {
+      "path": "assets/gsap.min.js",
+      "role": "library",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "license": "LicenseRef-GSAP-Standard",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz"
+    },
+    {
+      "path": "assets/inter-500.woff2",
+      "role": "asset",
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "license": "OFL-1.1",
+      "source": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.8.tgz"
+    },
+    {
+      "path": "assets/inter-800.woff2",
+      "role": "asset",
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d",
+      "license": "OFL-1.1",
+      "source": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.8.tgz"
+    },
+    {
+      "path": "index.html",
+      "role": "source",
+      "sha256": "c9b732c71a354cd5ed0e3bf148b72d711b03be7edac1bee3902fae2a687a4a50"
+    },
+    {
+      "path": "inputs.schema.json",
+      "role": "inputs",
+      "sha256": "8383c1790e76ba549a4a215ea330cb20f5e19c9d897837543f90768dde6d9fb5"
+    },
+    {
+      "path": "presets/landing-page.json",
+      "role": "preset",
+      "sha256": "3961446daab49afb52af7d503d8d80ae415bfad0ae1673e840124052cc8dd099"
+    },
+    {
+      "path": "presets/savings.json",
+      "role": "preset",
+      "sha256": "782f477cbda4dc3cdec3cf8779a6c7426a4d392f0bb821c462a730f6bf24dd79"
+    }
+  ]
+}

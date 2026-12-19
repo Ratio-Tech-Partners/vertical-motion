@@ -1,0 +1,97 @@
+{
+  "specVersion": "0.2",
+  "name": "top-three",
+  "version": "0.1.0",
+  "description": "A 15-second 9:16 countdown: title, then #3, #2 and #1 cards with the number landing before the item, then a call to action.",
+  "license": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "inputs": "inputs.schema.json",
+  "tags": [
+    "vertical",
+    "list",
+    "countdown"
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "kind": "tool",
+      "version": "0.9.7",
+      "source": "https://www.npmjs.com/package/hyperframes/v/0.9.7"
+    },
+    {
+      "name": "gsap",
+      "kind": "library",
+      "version": "3.15.0",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz",
+      "path": "assets/gsap.min.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "64d744933e43297eb7ae686b2ff788c5e41eaab9cd142b2cbe59c27b3f589caf"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "2ea080ba99aa2ea8e999b8ef8c6c7c4db466408461f06875e02c0e5a46ad82b1"
+    },
+    {
+      "path": "NOTICE.md",
+      "role": "documentation",
+      "sha256": "b8c8f9dbacfa513a780d1247a697f1f598e4febf7a74644b37c16a6677371a3d"
+    },
+    {
+      "path": "assets/gsap.min.js",
+      "role": "library",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "license": "LicenseRef-GSAP-Standard",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz"
+    },
+    {
+      "path": "assets/inter-500.woff2",
+      "role": "asset",
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "license": "OFL-1.1",
+      "source": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.8.tgz"
+    },
+    {
+      "path": "assets/inter-800.woff2",
+      "role": "asset",
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d",
+      "license": "OFL-1.1",
+      "source": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.8.tgz"
+    },
+    {
+      "path": "index.html",
+      "role": "source",
+      "sha256": "4b0ff8e2395fb4720e4cc61c2a887e51149470a0dee45fb984c1f276d2cc4501"
+    },
+    {
+      "path": "inputs.schema.json",
+      "role": "inputs",
+      "sha256": "b72b7f47889420fddfd4967494220626d2aa5af428501217f09698caa4a929f4"
+    },
+    {
+      "path": "presets/books.json",
+      "role": "preset",
+      "sha256": "f5dff863ec6e11d7dba9129dfff5863f9328135a8f5806f6ea1eb5daf7b65b9b"
+    },
+    {
+      "path": "presets/travel.json",
+      "role": "preset",
+      "sha256": "6a909861cd3cfc2e821b9cbd02e3593718762fd158948aff0510e22abbce6b45"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "specVersion": "0.2",
+  "name": "hook-caption",
+  "version": "0.1.0",
+  "description": "A 12-second 9:16 talking-point short: one hook line, three evenly timed beats and a call to action that holds for the loop.",
+  "license": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "inputs": "inputs.schema.json",
+  "tags": [
+    "vertical",
+    "tips",
+    "talking-points"
+  ],
+  "dependencies": [
+    {
+      "name": "hyperframes",
+      "kind": "tool",
+      "version": "0.9.7",
+      "source": "https://www.npmjs.com/package/hyperframes/v/0.9.7"
+    },
+    {
+      "name": "gsap",
+      "kind": "library",
+      "version": "3.15.0",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz",
+      "path": "assets/gsap.min.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "1641051f47b4171e364b596b48ee6f95deffcb6aab95206c03a4e3a2a5cc42e8"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "484528b583e66a87c22834bb23fe270ea993da2a37afe6ffe10cf1c83bac3fa4"
+    },
+    {
+      "path": "NOTICE.md",
+      "role": "documentation",
+      "sha256": "b8c8f9dbacfa513a780d1247a697f1f598e4febf7a74644b37c16a6677371a3d"
+    },
+    {
+      "path": "assets/gsap.min.js",
+      "role": "library",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "license": "LicenseRef-GSAP-Standard",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz"
+    },
+    {
+      "path": "assets/inter-500.woff2",
+      "role": "asset",
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "license": "OFL-1.1",
+      "source": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.8.tgz"
+    },
+    {
+      "path": "assets/inter-800.woff2",
+      "role": "asset",
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d",
+      "license": "OFL-1.1",
+      "source": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.8.tgz"
+    },
+    {
+      "path": "index.html",
+      "role": "source",
+      "sha256": "a76fcb42e78b36a93a7d8071741f2d2adc87bd4fc0c0208dc3a5601777d8b5b4"
+    },
+    {
+      "path": "inputs.schema.json",
+      "role": "inputs",
+      "sha256": "dce3e23bb72df570245f305d9bf36d9a44394aeed55b2dff6e71e44bddc9059a"
+    },
+    {
+      "path": "presets/fitness.json",
+      "role": "preset",
+      "sha256": "2a928efc16b8e3494c0c2bb554b23ce50cf202c8e9911dc0c7a0d01bab8bb827"
+    },
+    {
+      "path": "presets/saas-tip.json",
+      "role": "preset",
+      "sha256": "3acc8e96d96ff229aaa2e8ba4fb15f7cf6a0035c8b85131c6d34555fac157797"
+    }
+  ]
+}

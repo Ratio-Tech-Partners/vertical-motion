@@ -1,0 +1,12 @@
+{
+  "headline": "We rewrote one headline on our landing page",
+  "beforeLabel": "Sign-up rate",
+  "beforeValue": "1.8%",
+  "afterLabel": "Sign-up rate",
+  "afterValue": "4.6%",
+  "cta": "Comment HEADLINE for the template",
+  "bg": "#0b1020",
+  "fg": "#ffffff",
+  "accent": "#7cf29c",
+  "muted": "#232a40"
+}

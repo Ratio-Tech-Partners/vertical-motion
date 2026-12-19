@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Top three · vertical-motion</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "VM Inter"; font-weight: 500; src: url("assets/inter-500.woff2") format("woff2"); }
+      @font-face { font-family: "VM Inter"; font-weight: 800; src: url("assets/inter-800.woff2") format("woff2"); }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #main {
+        position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--bg); color: var(--fg); font-family: "VM Inter", Arial, sans-serif;
+      }
+      .stripes { position: absolute; inset: -400px; background: repeating-linear-gradient(135deg, transparent 0 90px, rgba(255, 255, 255, 0.04) 90px 180px); }
+      .safe { position: absolute; left: 72px; right: 168px; top: 230px; bottom: 500px; }
+      .scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+      .title .label { font-size: 44px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+      .title h1 { font-size: 112px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
+      .card { background: var(--card); border-radius: 36px; padding: 56px 52px; }
+      .rank { font-size: 260px; font-weight: 800; line-height: 0.9; color: var(--accent); letter-spacing: -0.05em; }
+      .item { margin-top: 24px; font-size: 84px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+      .cta h2 { font-size: 96px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+      .dots { position: absolute; left: 0; bottom: 0; display: flex; gap: 18px; }
+      .dot { width: 64px; height: 12px; border-radius: 6px; background: var(--accent); opacity: 0.25; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30" style="--bg: #14110f; --fg: #fff8f0; --accent: #ffb020; --card: #231d18">
+      <div class="stripes"></div>
+      <div class="safe">
+        <div class="scene title">
+          <div class="label">Top 3</div>
+          <h1 data-slot="title">Tools I use every single day</h1>
+        </div>
+        <div class="scene r3"><div class="card"><div class="rank">3</div><div class="item" data-slot="item3">A notes app that syncs everywhere</div></div></div>
+        <div class="scene r2"><div class="card"><div class="rank">2</div><div class="item" data-slot="item2">A calendar that blocks focus time</div></div></div>
+        <div class="scene r1"><div class="card"><div class="rank">1</div><div class="item" data-slot="item1">A timer with no notifications</div></div></div>
+        <div class="scene cta"><h2 data-slot="cta">Which one would you add? Comment below</h2></div>
+        <div class="dots"><div class="dot d3"></div><div class="dot d2"></div><div class="dot d1"></div></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".stripes", { x: 0 }, { x: 254, duration: 15, ease: "none" }, 0);
+
+      // 0.1–2.6 s: title.
+      tl.fromTo(".title", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.to(".title", { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, 2.4);
+
+      // 2.6–11.8 s: countdown, 3 s per card. The number lands first, then the item.
+      [[".r3", ".d3"], [".r2", ".d2"], [".r1", ".d1"]].forEach(([card, dot], i) => {
+        const at = 2.6 + i * 3.0;
+        tl.fromTo(card, { opacity: 0, y: 120, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.5)" }, at);
+        tl.fromTo(`${card} .rank`, { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, at + 0.05);
+        tl.fromTo(`${card} .item`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, at + 0.35);
+        tl.to(dot, { opacity: 1, duration: 0.2 }, at);
+        tl.to(card, { opacity: 0, y: -100, duration: 0.3, ease: "power2.in" }, at + 2.7);
+      });
+
+      // 11.9–15 s: call to action holds to the end.
+      tl.fromTo(".cta", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 11.9);
+
+      window.__timelines = { main: tl };
+    </script>
+  </body>
+</html>

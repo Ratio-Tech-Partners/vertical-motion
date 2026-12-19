@@ -1,0 +1,71 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  HYPERFRAMES_TELEMETRY: "0"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx hyperframes telemetry disable || true
+      - name: Vendored files are the pinned ones and match the manifests
+        run: node tools/vendor.mjs && git diff --exit-code templates
+      - run: npm test
+      - run: npm run lint
+
+  render:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npx hyperframes telemetry disable || true
+      - run: npx hyperframes browser ensure
+      - name: Render every template and every preset
+        run: |
+          set -euo pipefail
+          mkdir -p out/mp4 out/stills
+          for t in templates/*/; do
+            name=$(basename "$t")
+            projects=("$t")
+            for p in "$t"presets/*.json; do
+              dest="out/projects/$name-$(basename "$p" .json)"
+              node tools/apply.mjs "$name" "$p" "$dest"
+              projects+=("$dest")
+            done
+            for proj in "${projects[@]}"; do
+              id=$(basename "$proj")
+              npx hyperframes lint "$proj"
+              npx hyperframes render "$proj" -q draft -w 2 -o "out/mp4/$id.mp4"
+              test -s "out/mp4/$id.mp4"
+              ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "out/mp4/$id.mp4" | grep -qx "1080,1920"
+              npx hyperframes snapshot "$proj" --frames 4 -o "out/stills/$id"
+            done
+          done
+          ls -la out/mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renders
+          path: out/mp4
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: out/stills
+          retention-days: 30

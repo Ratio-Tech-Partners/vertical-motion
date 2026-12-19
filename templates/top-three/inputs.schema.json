@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "top-three inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "item3", "item2", "item1", "cta"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 44, "description": "What the list is, on screen 0.1–2.4 s." },
+    "item3": { "type": "string", "minLength": 1, "maxLength": 44, "description": "Number three, 2.6–5.3 s." },
+    "item2": { "type": "string", "minLength": 1, "maxLength": 44, "description": "Number two, 5.6–8.3 s." },
+    "item1": { "type": "string", "minLength": 1, "maxLength": 44, "description": "Number one, 8.6–11.3 s." },
+    "cta": { "type": "string", "minLength": 1, "maxLength": 48, "description": "Question or call to action, held from 11.9 s to the end." },
+    "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Background colour." },
+    "fg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Text colour." },
+    "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Rank numbers, label and progress dots." },
+    "card": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "x-kind": "color", "description": "Card background. Keep fg readable on it." }
+  }
+}
