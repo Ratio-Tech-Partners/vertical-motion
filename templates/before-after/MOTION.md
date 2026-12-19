@@ -19,7 +19,7 @@ Replace six text slots and four colours (see `inputs.schema.json`). Numbers must
 | Time (s) | Scene | Keep |
 |---|---|---|
 | 0–0.5 | Headline, visible from frame 0, rises in and stays for the whole film | Text on the first frame (it is the cover) |
-| 0–3.0 | "Before" panel, visible from frame 0, slides in from the left; its value slowly grows from 85% | The 3 s dwell on the starting number |
+| 0–3.0 | "Before" panel, visible from frame 0, settles from 94% to full size (anchored left, so it never leaves the safe zone); its value slowly grows from 85% | The 3 s dwell on the starting number |
 | 3.0–3.45 | A `fg`-coloured wipe grows across the panel | The wipe direction (left to right) |
 | 3.45–3.9 | The panel swaps to "after" under the wipe; the wipe exits right | The swap happens while covered |
 | 3.6–4.2 | The result pops (back.out); the arrow drops in at 4.1 | — |
