@@ -18,14 +18,14 @@ Replace five text slots and four colours (see `inputs.schema.json`). No footage 
 
 | Time (s) | Scene | Keep |
 |---|---|---|
-| 0.1–2.7 | Title rises and fades in, exits up at 2.4 | — |
+| 0–2.7 | Title, visible from frame 0, rises 70 px; exits up at 2.4 | Text on the first frame (it is the cover) |
 | 2.6–11.6 | Cards #3, #2, #1, 3 s apart: card lifts 120 px with a −3° tilt that straightens (0.5 s, back.out); the numeral pops from 40%; the item text follows 0.35 s later; one progress dot lights per card | Number first, then item: the reveal order is the template |
 | 11.9–15 | Call to action scales in and holds to the end | The final 2.6 s hold |
 | 0–15 | Diagonal stripes drift slowly | — |
 
 ## Invariants
 
-Countdown order (3 → 2 → 1), equal 3 s spacing, number-before-item reveal, safe zone, final hold.
+Title on the first frame, countdown order (3 → 2 → 1), equal 3 s spacing, number-before-item reveal, safe zone, final hold.
 
 ## Replaceable inputs
 

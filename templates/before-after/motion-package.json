@@ -45,7 +45,7 @@
     {
       "path": "MOTION.md",
       "role": "motion",
-      "sha256": "6f8e707d4cde5cb199df6588349371f7265180774e0d3ce97316a0dfce2ad145"
+      "sha256": "551b9ea0c6d6c0ad5dd0127c71514c164ec9e9404243c86589d9ab83992598be"
     },
     {
       "path": "NOTICE.md",
@@ -76,7 +76,7 @@
     {
       "path": "index.html",
       "role": "source",
-      "sha256": "c9b732c71a354cd5ed0e3bf148b72d711b03be7edac1bee3902fae2a687a4a50"
+      "sha256": "fb7c902b29c51dc40db8a9b9980c0b3b3f75f7e82fa99e4fdc956ae70ff7a331"
     },
     {
       "path": "inputs.schema.json",

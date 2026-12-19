@@ -45,8 +45,8 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(".stripes", { x: 0 }, { x: 254, duration: 15, ease: "none" }, 0);
 
-      // 0.1–2.6 s: title.
-      tl.fromTo(".title", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      // 0–2.6 s: title, visible from frame 0 (the first frame is the cover).
+      tl.fromTo(".title", { opacity: 1, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
       tl.to(".title", { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, 2.4);
 
       // 2.6–11.8 s: countdown, 3 s per card. The number lands first, then the item.

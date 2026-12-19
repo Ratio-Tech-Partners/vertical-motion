@@ -62,9 +62,9 @@
       tl.fromTo(".blob.b", { x: 0, y: 0 }, { x: -140, y: -180, duration: 12, ease: "sine.inOut" }, 0);
       tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 12, ease: "none" }, 0);
 
-      // 0.0–2.8 s: hook.
-      tl.fromTo(".hook", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
-      tl.fromTo(".hook h1", { scale: 0.92 }, { scale: 1, duration: 2.4, ease: "power1.out" }, 0.1);
+      // 0.0–2.8 s: hook. Visible from frame 0: platforms use the first frame as the cover.
+      tl.fromTo(".hook", { opacity: 1, y: 80 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0);
+      tl.fromTo(".hook h1", { scale: 0.92 }, { scale: 1, duration: 2.5, ease: "power1.out" }, 0);
       tl.to(".hook", { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, 2.8);
 
       // 3.0–9.4 s: three beats, 2.1 s each, same entrance and exit so the rhythm stays even.

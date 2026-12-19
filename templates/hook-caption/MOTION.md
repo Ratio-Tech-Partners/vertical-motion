@@ -18,7 +18,7 @@ Replace the six text slots and three colours (see `inputs.schema.json`). No logo
 
 | Time (s) | Scene | Keep |
 |---|---|---|
-| 0.1–2.8 | Hook: kicker + big line rises 80 px and fades in (0.55 s, power3.out), then slowly grows from 92% to 100% | The slow push-in during the hold; it carries the hook |
+| 0–2.8 | Hook: kicker + big line, visible from frame 0, rises 80 px (0.55 s, power3.out) and slowly grows from 92% to 100% | Text on the first frame (it is the cover), and the slow push-in |
 | 2.8–3.1 | Hook exits up | — |
 | 3.0–9.4 | Three beats, 2.15 s apart: enter from the right with a slight overshoot (0.4 s, back.out), exit left (0.25 s) | Equal spacing: the rhythm is the template |
 | 9.6–12 | Call to action scales in (0.5 s), handle rises at 10.0 s, both hold to the end | A still final 1.5 s so the loop lands on readable text |
@@ -26,7 +26,7 @@ Replace the six text slots and three colours (see `inputs.schema.json`). No logo
 
 ## Invariants
 
-The three-beat rhythm, scene order, safe zone and the final hold. Don't shorten the hook below 2.5 s.
+The hook on the first frame, the three-beat rhythm, scene order, safe zone and the final hold. Don't shorten the hook below 2.5 s.
 
 ## Replaceable inputs
 
