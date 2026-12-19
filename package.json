@@ -19,6 +19,7 @@
     "check": "node tools/check.mjs",
     "apply": "node tools/apply.mjs",
     "lint": "for t in templates/*/; do hyperframes lint \"$t\" || exit 1; done",
-    "test": "node tools/check.mjs && node --test --test-concurrency=1 tests/*.test.mjs"
+    "test": "node tools/check.mjs && node --test --test-concurrency=1 tests/*.test.mjs",
+    "site": "node site/server.mjs"
   }
 }

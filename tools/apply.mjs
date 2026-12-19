@@ -5,14 +5,12 @@ import { basename } from "node:path";
 import { escapeHtml, IGNORED_DIRS, readJson, TEMPLATES, validateInputs } from "./lib.mjs";
 import { lockDir } from "./lock.mjs";
 
-export function applyPreset(templateDir, preset, outDir) {
+/** Returns the template's index.html with the preset written in. Throws on an invalid preset. */
+export function renderHtml(templateDir, preset) {
   const m = readJson(join(templateDir, "motion-package.json"));
   const schema = readJson(join(templateDir, m.inputs));
   const errs = validateInputs(schema, preset);
   if (errs.length) throw new Error(`preset is invalid:\n  - ${errs.join("\n  - ")}`);
-  if (existsSync(outDir)) throw new Error(`${outDir} already exists`);
-  if (resolve(outDir).startsWith(resolve(templateDir) + "/")) throw new Error("output must be outside the template");
-
   let html = readFileSync(join(templateDir, "index.html"), "utf8");
   for (const [key, value] of Object.entries(preset)) {
     const def = schema.properties[key];
@@ -24,6 +22,13 @@ export function applyPreset(templateDir, preset, outDir) {
       html = html.replace(re, (_m, open, _tag, _old, close) => `${open}${escapeHtml(value)}${close}`);
     }
   }
+  return html;
+}
+
+export function applyPreset(templateDir, preset, outDir) {
+  const html = renderHtml(templateDir, preset);
+  if (existsSync(outDir)) throw new Error(`${outDir} already exists`);
+  if (resolve(outDir).startsWith(resolve(templateDir) + "/")) throw new Error("output must be outside the template");
   cpSync(templateDir, outDir, { recursive: true, errorOnExist: true, filter: (src) => !IGNORED_DIRS.has(basename(src)) });
   writeFileSync(join(outDir, "index.html"), html);
   lockDir(outDir);

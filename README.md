@@ -9,7 +9,7 @@ For OpenMotion, HyperFrames and any coding agent. Every text stays clear of the 
   <img src="https://img.shields.io/badge/license-Apache--2.0-2ea043" alt="Apache-2.0">
 </p>
 
-<!-- PREVIEWS: three GIFs from the CI render artifacts go here. -->
+<p align="center"><a href="https://vertical-motion.zi1cc5.easypanel.host"><b>See the templates playing live →</b></a></p>
 
 Claude Motion is Team and Enterprise only. OpenMotion is the open-source answer, but nearly all of its 345 templates are landscape, and only 9 ship an editable project. vertical-motion is the missing vertical shelf: **real, editable projects** in OpenMotion's own formats, rendered and linted in CI on every commit.
 
@@ -27,13 +27,19 @@ Claude Motion is Team and Enterprise only. OpenMotion is the open-source answer,
 
 ```bash
 git clone https://github.com/Ratio-Tech-Partners/vertical-motion && cd vertical-motion
-npm ci && npm run vendor
+npm ci
 cp templates/hook-caption/presets/fitness.json my.json   # edit the text and colours
 node tools/apply.mjs hook-caption my.json out/my-video    # validates limits, writes an editable project
 npx hyperframes render out/my-video -o my-video.mp4
 ```
 
 `apply` refuses copy that's too long for its slot, so nothing overflows. To fit more words, change the timing in the project, not the font size (see each `MOTION.md`).
+
+> **Coming soon:** an npm package, 20 templates and a Pro pack. Until then, clone the repository as above.
+
+## Website and Studio
+
+`site/` is the project website: the landing page plays every template live in the browser, and the Studio at `/dashboard` (unlocked with `DASHBOARD_PIN`) fills a template from a form, previews it, and downloads an editable project as a ZIP. Run it with `DASHBOARD_PIN=… npm run site`, or `docker build -t vertical-motion-site .`.
 
 ## What every template guarantees
 
